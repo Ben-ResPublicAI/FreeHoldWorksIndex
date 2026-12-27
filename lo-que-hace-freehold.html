@@ -163,7 +163,29 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
 .pill a.cta{background:var(--chalk);color:var(--night)}
 .pill a.cta:hover{background:var(--verdigris);color:var(--night)}
 
+/* Announcement banner: one link over the full width, in the flow, so the
+   header that follows takes its place right below it. */
+.banner{display:block;background:var(--ember-deep);color:#FFF8F1;text-decoration:none}
+.banner:hover{background:#93301D;color:#FFF8F1}
+.banner .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-block:13px;font-size:15px;line-height:1.4}
+.banner b{font-weight:700}
+.banner .go{margin-left:auto;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.banner + .top{top:auto}
+
+/* Blog: the list on the front page and the article page */
+.post{display:block;text-decoration:none;background:var(--panel);border-radius:6px;padding:clamp(24px,3vw,38px);transition:background .2s}
+.post:hover{background:#232A31;color:var(--chalk)}
+.post .tag{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:500}
+.post h3{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.015em;line-height:1.15;margin:12px 0}
+.post p{font-family:var(--serif);font-size:18px;line-height:1.5;color:#CFCCC4;margin:0 0 16px;max-width:58ch}
+.post .go{font-weight:500;text-decoration:underline;text-decoration-color:var(--verdigris);text-underline-offset:3px}
+.article .hero{padding-block:clamp(140px,18vh,200px) clamp(48px,8vh,90px)}
+.article .statement{max-width:14ch}
+.article .body h2{font-size:clamp(23px,2vw,29px);font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:2em 0 .6em}
+.article .when{font-size:15px;color:var(--mute);margin:0}
+
 @media (max-width:760px){
+  .banner .go{margin-left:0}
   .split{grid-template-columns:1fr}
   .pill .opt{display:none}
   .facts th{width:42%}

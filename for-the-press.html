@@ -163,7 +163,29 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
 .pill a.cta{background:var(--chalk);color:var(--night)}
 .pill a.cta:hover{background:var(--verdigris);color:var(--night)}
 
+/* Announcement banner: one link over the full width, in the flow, so the
+   header that follows takes its place right below it. */
+.banner{display:block;background:var(--ember-deep);color:#FFF8F1;text-decoration:none}
+.banner:hover{background:#93301D;color:#FFF8F1}
+.banner .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-block:13px;font-size:15px;line-height:1.4}
+.banner b{font-weight:700}
+.banner .go{margin-left:auto;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.banner + .top{top:auto}
+
+/* Blog: the list on the front page and the article page */
+.post{display:block;text-decoration:none;background:var(--panel);border-radius:6px;padding:clamp(24px,3vw,38px);transition:background .2s}
+.post:hover{background:#232A31;color:var(--chalk)}
+.post .tag{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:500}
+.post h3{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.015em;line-height:1.15;margin:12px 0}
+.post p{font-family:var(--serif);font-size:18px;line-height:1.5;color:#CFCCC4;margin:0 0 16px;max-width:58ch}
+.post .go{font-weight:500;text-decoration:underline;text-decoration-color:var(--verdigris);text-underline-offset:3px}
+.article .hero{padding-block:clamp(140px,18vh,200px) clamp(48px,8vh,90px)}
+.article .statement{max-width:14ch}
+.article .body h2{font-size:clamp(23px,2vw,29px);font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:2em 0 .6em}
+.article .when{font-size:15px;color:var(--mute);margin:0}
+
 @media (max-width:760px){
+  .banner .go{margin-left:0}
   .split{grid-template-columns:1fr}
   .pill .opt{display:none}
   .facts th{width:42%}
@@ -182,6 +204,7 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<a class="banner" href="less-data-to-steal.html"><span class="wrap"><b>Less data to steal</b><span>Our position on the December cyberattacks</span><span class="go">Read the article</span></span></a>
 <div class="wrap top"><a href="index.html" aria-label="Freehold, front page" style="text-decoration:none"><svg class="lockup" viewBox="0 0 280 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Freehold. Insights, never data.">
   <title>Freehold</title>
   <g stroke="#F5F3EE" stroke-linecap="round" stroke-width="2.0" fill="none">
@@ -273,7 +296,7 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
 <p class="big">Insights,<br>never data.</p>
 <div class="cols">
   <div><span class="entity">Freehold Works BV</span><br>Incorporated on 26 November 2026<br>Registered office: Bergstraat 45, 9880 Aalter, Belgium<br>VAT BE 1045.909.527<br>European patent pending</div>
-  <div><a href="what-freehold-does.html">What Freehold does</a><br><a href="for-the-press.html">Information for the press</a></div>
+  <div><a href="what-freehold-does.html">What Freehold does</a><br><a href="for-the-press.html">Information for the press</a><br><a href="index.html#blog">Blog</a></div>
   <div><a href="nl.html" lang="nl">Nederlands</a><br><a href="fr.html" lang="fr">Français</a><br><a href="es.html" lang="es">Español</a></div>
   <div><a href="mailto:hello@freehold.works">hello@freehold.works</a></div>
 </div>
@@ -285,7 +308,7 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
   <g stroke="#2FA891" stroke-linecap="round" stroke-width="10"><line x1="96" y1="36" x2="96" y2="64"/><line x1="114" y1="42" x2="114" y2="58"/></g>
   <g stroke="#F5F3EE" stroke-linecap="round" stroke-width="5" opacity=".5"><line x1="30" y1="36" x2="30" y2="64"/><line x1="48" y1="26" x2="48" y2="74"/></g>
 </svg><span class="opt">Freehold</span></a>
-<a href="what-freehold-does.html" class="opt">What we do</a><a href="for-the-press.html" class="opt" aria-current="page">Press</a>
+<a href="what-freehold-does.html" class="opt">What we do</a><a href="index.html#blog" class="opt">Blog</a><a href="for-the-press.html" class="opt" aria-current="page">Press</a>
 <a href="mailto:hello@freehold.works" class="cta">Talk to us</a>
 </nav>
 <script>

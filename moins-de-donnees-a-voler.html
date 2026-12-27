@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moins de données à voler</title>
+<meta name="description" content="Un pirate informatique entre dans une entreprise et n&#x27;y trouve rien qui vaille la peine d&#x27;être volé. Freehold travaille à construire ce monde-là. Vos données resteront chez vous, et les entreprises recevront les réponses dont elles ont besoin sans garder de copie.">
+<link rel="canonical" href="https://freehold.works/moins-de-donnees-a-voler.html">
+<link rel="alternate" hreflang="en" href="https://freehold.works/less-data-to-steal.html"><link rel="alternate" hreflang="nl" href="https://freehold.works/minder-data-om-te-stelen.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moins de données à voler">
+<meta property="og:description" content="Un pirate informatique entre dans une entreprise et n&#x27;y trouve rien qui vaille la peine d&#x27;être volé. Freehold travaille à construire ce monde-là. Vos données resteront chez vous, et les entreprises recevront les réponses dont elles ont besoin sans garder de copie.">
+<meta property="og:url" content="https://freehold.works/moins-de-donnees-a-voler.html">
+<meta property="og:image" content="https://freehold.works/freehold-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1216">
+<link rel="preload" href="fonts/inter-tight-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-tight-400.woff2') format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/inter-tight-500.woff2') format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/inter-tight-700.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/source-serif-400.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/source-serif-600.woff2') format('woff2')}
+/* Layout: one dark canvas, statements set large and revealed word by word on
+   scroll, short blocks under small labels, one warm ember field that recurs
+   in the hero, the harvest band and the footer. */
+:root{
+  --night:#0F1216;      /* canvas, basalt pushed darker */
+  --panel:#1A1F25;      /* raised surfaces */
+  --rule:#2C333B;
+  --chalk:#F5F3EE;
+  --mute:#A7ABAD;
+  --ochre:#C08A3E;
+  --signal:#E0623A;
+  --ember-deep:#7E2615;
+  --verdigris:#2FA891;  /* the brand green, lifted for a dark ground */
+  --sans:'Inter Tight',Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --gut:clamp(18px,5vw,72px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--chalk);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--chalk);text-decoration:underline;text-decoration-color:var(--verdigris);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--verdigris)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--verdigris);outline-offset:3px;border-radius:3px}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--chalk);color:var(--night);padding:8px 12px;z-index:9}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gut)}
+
+/* Header */
+.top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-block:clamp(22px,3vw,36px)}
+.lockup{width:clamp(170px,18vw,232px);height:auto}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs a{font-size:12px;font-weight:500;letter-spacing:.1em;text-decoration:none;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:6px 11px}
+.langs a:hover{color:var(--chalk);border-color:var(--verdigris)}
+
+/* Hero with the ember field, the site's moving colour */
+.hero{position:relative;overflow:hidden;padding-block:clamp(150px,22vh,250px) clamp(80px,14vh,160px)}
+.ember{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ember i{position:absolute;border-radius:50%;opacity:.8;will-change:transform}
+.ember i:nth-child(1){width:62vw;height:62vw;max-width:880px;max-height:880px;right:-14vw;top:-22vw;background:radial-gradient(circle closest-side,rgba(224,98,58,.95) 0%,rgba(126,38,21,.7) 45%,rgba(126,38,21,0) 100%);animation:drift1 22s ease-in-out infinite alternate}
+.ember i:nth-child(2){width:44vw;height:44vw;max-width:620px;max-height:620px;right:16vw;top:8vw;background:radial-gradient(circle closest-side,rgba(192,138,62,.8) 0%,rgba(192,138,62,0) 100%);opacity:.5;animation:drift2 28s ease-in-out infinite alternate}
+.ember.paused i{animation-play-state:paused}
+@keyframes drift1{to{transform:translate(-8vw,6vw) scale(1.12)}}
+@keyframes drift2{to{transform:translate(10vw,-4vw) scale(.9)}}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 22px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:9px;height:9px;background:var(--verdigris);border-radius:2px}
+.statement{font-family:var(--sans);font-weight:500;font-size:clamp(34px,5.6vw,82px);line-height:1.04;letter-spacing:-.025em;margin:0;max-width:17ch;text-wrap:balance}
+.statement.mid{font-size:clamp(28px,3.8vw,56px);max-width:22ch;line-height:1.1}
+.sub{font-family:var(--serif);font-size:clamp(18px,1.4vw,22px);line-height:1.5;color:var(--mute);max-width:46ch;margin:28px 0 0}
+
+/* Word reveal: words rest at a visible grey and light up as the reader
+   scrolls through, the device the reference site uses. Without script, or
+   with reduced motion, every word stands at full strength. */
+.js .reveal .w{color:rgba(245,243,238,.32);transition:color .35s ease}
+.js .reveal .w.on{color:var(--chalk)}
+
+/* Sections */
+section{padding-block:clamp(56px,9vw,120px);border-top:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,5vw,80px);align-items:start}
+.label{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:6px 0 0;display:flex;gap:10px;align-items:center}
+.label::before{content:"";width:9px;height:9px;border:1.5px solid var(--verdigris);border-radius:2px;flex:0 0 auto}
+.body p{font-family:var(--serif);font-size:clamp(18px,1.35vw,21px);line-height:1.55;margin:0 0 1em;max-width:58ch;color:#DAD7D0}
+.body p.lead{font-family:var(--sans);font-size:clamp(22px,2.1vw,30px);line-height:1.3;color:var(--chalk);letter-spacing:-.01em;max-width:30ch}
+.body p:last-child{margin-bottom:0}
+
+/* Cards: dark panels, one role, set off from the canvas */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.card{background:var(--panel);border-radius:6px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-size:21px;font-weight:500;letter-spacing:-.01em;margin:0}
+.card p{font-family:var(--serif);font-size:17px;line-height:1.5;color:#CFCCC4;margin:0}
+.card .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:500}
+
+/* The note: five fields as chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--ochre);color:var(--chalk);border-radius:999px;padding:9px 16px;font-size:15px}
+
+/* Steps, a real sequence on the press page */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--rule);counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-size:14px;color:var(--ochre);font-variant-numeric:tabular-nums;padding-top:4px}
+.steps b{font-weight:500;font-size:19px;display:block}
+.steps span{font-family:var(--serif);color:#CFCCC4;font-size:17px}
+
+/* Photograph */
+figure.photo{margin:clamp(30px,4vw,52px) 0 0}
+figure.photo img{width:100%;height:auto;border-radius:6px}
+figure.photo figcaption{font-size:14px;color:var(--mute);margin-top:12px;max-width:70ch}
+
+/* The device: the real Semek, a cut-out on a warm glow */
+figure.device{margin:clamp(28px,4vw,44px) 0 0;max-width:380px}
+figure.device .glow{background:radial-gradient(closest-side,rgba(224,98,58,.38),rgba(224,98,58,0));padding:clamp(14px,3vw,30px)}
+figure.device img{width:100%;height:auto}
+figure.device figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:46ch}
+
+/* The harvest band: the ember gradient as a full surface */
+.band{position:relative;overflow:hidden;border-top:0;background:linear-gradient(118deg,var(--ember-deep) 0%,var(--signal) 46%,var(--ochre) 100%)}
+.band .statement{color:#FFF8F1;max-width:20ch}
+.band .sub{color:rgba(255,248,241,.86)}
+.band .mark{position:absolute;right:-3%;bottom:-18%;width:min(42vw,520px);opacity:.22}
+.band .mark path,.band .mark line{stroke:#FFF8F1}
+.band .wrap{position:relative;z-index:1}
+
+/* Faces. Uniform treatment: backlit, warm, dark. Placeholders until the
+   portraits arrive, marked as such. Names only, no roles. */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(28px,4vw,48px)}
+.person{min-width:0}
+.portrait{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:6px;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,var(--signal) 0%,var(--ember-deep) 48%,#16100D 82%)}
+.portrait .sil{position:absolute;left:50%;bottom:0;width:78%;transform:translateX(-50%);fill:#0E0B0A}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.portrait .ph{position:absolute;left:12px;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,248,241,.8);background:rgba(15,18,22,.45);padding:5px 9px;border-radius:999px}
+.person h3{font-size:21px;font-weight:500;margin:16px 0 2px}
+/* Below the four, on a row of its own, the same size as the four, on Ben's
+   instruction of 6 October 2026 (was smaller from 5 October). */
+.aide{grid-column-start:1}
+.person p{font-family:var(--serif);font-size:16px;line-height:1.5;color:#CFCCC4;margin:0}
+
+/* Facts table */
+.facts{width:100%;border-collapse:collapse;font-size:16px}
+.facts th,.facts td{text-align:left;vertical-align:top;padding:13px 0;border-bottom:1px solid var(--rule)}
+.facts th{font-weight:500;color:var(--mute);width:34%;padding-right:18px}
+.tablewrap{overflow-x:auto}
+
+/* Next steps and contact */
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:clamp(26px,4vw,44px)}
+.next a{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;background:var(--panel);border-radius:6px;padding:24px;font-size:19px;font-weight:500;transition:background .2s}
+.next a::after{content:"\2197";color:var(--verdigris);font-size:20px}
+.next a:hover{background:#232A31;color:var(--chalk)}
+.mail{font-size:clamp(26px,3.4vw,48px);font-weight:500;letter-spacing:-.02em}
+.quiet{font-size:14px;color:var(--mute);margin-top:18px}
+
+/* Footer: the ember once more, as Primitive closes */
+footer{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--night) 0%,var(--ember-deep) 38%,var(--signal) 78%,var(--ochre) 100%);padding-block:clamp(90px,14vw,170px) calc(110px + env(safe-area-inset-bottom,0px))}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px;font-size:15px;color:#FFF8F1}
+footer a{color:#FFF8F1;text-decoration-color:rgba(255,248,241,.5)}
+footer .entity{font-weight:500}
+footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035em;line-height:.95;color:#FFF8F1;margin:0 0 clamp(36px,5vw,64px)}
+
+/* Floating pill navigation, bottom centre */
+.pill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:4px;background:rgba(26,31,37,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(245,243,238,.1);border-radius:999px;padding:6px;max-width:calc(100vw - 24px)}
+.pill a{text-decoration:none;font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;white-space:nowrap;color:var(--chalk)}
+.pill a.home{display:flex;align-items:center;gap:7px}
+.pill a.home .mark{width:26px;height:auto}
+.pill a[aria-current="page"]{background:rgba(245,243,238,.1)}
+.pill a.cta{background:var(--chalk);color:var(--night)}
+.pill a.cta:hover{background:var(--verdigris);color:var(--night)}
+
+/* Announcement banner: one link over the full width, in the flow, so the
+   header that follows takes its place right below it. */
+.banner{display:block;background:var(--ember-deep);color:#FFF8F1;text-decoration:none}
+.banner:hover{background:#93301D;color:#FFF8F1}
+.banner .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-block:13px;font-size:15px;line-height:1.4}
+.banner b{font-weight:700}
+.banner .go{margin-left:auto;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.banner + .top{top:auto}
+
+/* Blog: the list on the front page and the article page */
+.post{display:block;text-decoration:none;background:var(--panel);border-radius:6px;padding:clamp(24px,3vw,38px);transition:background .2s}
+.post:hover{background:#232A31;color:var(--chalk)}
+.post .tag{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:500}
+.post h3{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.015em;line-height:1.15;margin:12px 0}
+.post p{font-family:var(--serif);font-size:18px;line-height:1.5;color:#CFCCC4;margin:0 0 16px;max-width:58ch}
+.post .go{font-weight:500;text-decoration:underline;text-decoration-color:var(--verdigris);text-underline-offset:3px}
+.article .hero{padding-block:clamp(140px,18vh,200px) clamp(48px,8vh,90px)}
+.article .statement{max-width:14ch}
+.article .body h2{font-size:clamp(23px,2vw,29px);font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:2em 0 .6em}
+.article .when{font-size:15px;color:var(--mute);margin:0}
+
+@media (max-width:760px){
+  .banner .go{margin-left:0}
+  .split{grid-template-columns:1fr}
+  .pill .opt{display:none}
+  .facts th{width:42%}
+  .band .mark{opacity:.1;width:70vw;right:-30%}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .person h3{font-size:18px}
+  .portrait .ph{font-size:9px;left:8px;top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ember i{animation:none}
+  .js .reveal .w{color:var(--chalk);transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{.pill,.ember{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<!-- host-gate: sources of the article and the registration page of the book launch, links only -->
+<div class="wrap top"><a href="fr.html" aria-label="Freehold, page d'accueil" style="text-decoration:none"><svg class="lockup" viewBox="0 0 280 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Freehold. Des enseignements, jamais de données.">
+  <title>Freehold</title>
+  <g stroke="#F5F3EE" stroke-linecap="round" stroke-width="2.0" fill="none">
+    <line x1="15" y1="42" x2="15" y2="58" opacity="0.28"/><line x1="22" y1="34" x2="22" y2="68" opacity="0.36"/>
+    <line x1="29" y1="46" x2="29" y2="54" opacity="0.22"/><line x1="36" y1="26" x2="36" y2="76" opacity="0.44"/>
+    <line x1="43" y1="43" x2="43" y2="59" opacity="0.28"/><line x1="50" y1="31" x2="50" y2="71" opacity="0.36"/>
+    <line x1="57" y1="47" x2="57" y2="53" opacity="0.22"/><line x1="64" y1="28" x2="64" y2="74" opacity="0.4"/>
+  </g>
+  <path d="M36,50 C50,50 62,50 88,51" stroke="#2FA891" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M50,52 C62,52 72,49 100,51" stroke="#2FA891" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.36"/>
+  <path d="M75,13 C80,32 80,68 75,87" stroke="#2FA891" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+  <g stroke="#2FA891" stroke-linecap="round" stroke-width="5.0">
+    <line x1="90" y1="38" x2="90" y2="62"/><line x1="101" y1="28" x2="101" y2="72"/><line x1="112" y1="43" x2="112" y2="57"/>
+  </g>
+  <text x="140" y="53" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-size="29" letter-spacing="-0.6" fill="#F5F3EE"><tspan font-weight="400">Free</tspan><tspan font-weight="700">hold</tspan></text>
+  <text x="141" y="73" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-size="5.9" font-weight="500" letter-spacing="0.55" fill="#F5F3EE" opacity="0.6">DES ENSEIGNEMENTS, JAMAIS DE DONNÉES</text>
+</svg></a>
+<nav class="langs" aria-label="Langues"><a href="less-data-to-steal.html" lang="en" hreflang="en">EN</a><a href="minder-data-om-te-stelen.html" lang="nl" hreflang="nl">NL</a></nav></div>
+
+<main id="main" class="article">
+<div class="hero"><div class="ember" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+<p class="eyebrow">Blog</p>
+<h1 class="statement">Moins de données à voler</h1>
+<p class="sub">La position de Freehold Works sur la vague de cyberattaques en Belgique, décembre 2026</p>
+</div></div>
+
+<section><div class="wrap split">
+<p class="when">Freehold Works<br>Décembre 2026</p>
+<div class="body">
+<p>Un pirate informatique entre dans une entreprise et n'y trouve rien qui vaille la peine d'être volé. Freehold travaille à construire ce monde-là. Vos données resteront chez vous, et les entreprises recevront les réponses dont elles ont besoin sans garder de copie.</p>
+<h2>Les attaques de décembre</h2>
+<p>Le 18 décembre, le SPF Finances a annoncé que <a href="https://www.vrt.be/vrtnws/nl/2026/12/18/cyberaanval-fod-financien/">des données concernant environ 600&nbsp;000 personnes avaient été volées</a>. Quatre jours plus tard, Bpost a confirmé le vol des <a href="https://www.vrt.be/vrtnws/nl/liveblog/ook-bij-hellofresh-klantengegevens-gestolen-onmiddellijk-onder~1797748508936/">données de carte d'identité de 292&nbsp;000 personnes</a>. Ces personnes avaient utilisé son service de réception de lettres recommandées.</p>
+<p>Au 6 novembre 2026, l'Autorité de protection des données avait déjà reçu cette année-là <a href="https://www.vrt.be/vrtnws/nl/liveblog/ook-bij-hellofresh-klantengegevens-gestolen-onmiddellijk-onder~1797748508936/">2&nbsp;530 notifications de fuites de données</a>. Sur toute l'année 2024, année record jusque-là, il y en avait eu 1&nbsp;455.</p>
+<p>Tout le monde se demande maintenant comment arrêter la prochaine attaque. Nous voulons aussi demander pourquoi tant de données personnelles se trouvent à tant d'endroits.</p>
+<h2>Le déménagement d'Emma</h2>
+<p>Emma a 27 ans et emménage le mois prochain dans un appartement à Gand. L'agence immobilière demande une copie de sa carte d'identité et ses trois dernières fiches de paie. Le fournisseur d'énergie veut sa nouvelle adresse et son numéro de compte. Pour le jour du déménagement, elle loue une camionnette, et le loueur copie son permis de conduire. Chaque entreprise a une raison de demander quelque chose, et chacune garde une copie.</p>
+<p>Puis l'agence immobilière est piratée. Une semaine plus tard, Emma reçoit un message sur la garantie locative de son nouvel appartement. Le message cite son employeur et son salaire exact, et on lui demande de payer en cliquant sur un lien. Elle a toutes les raisons d'y croire.</p>
+<h2>Le prix de chaque copie</h2>
+<p>Notre cofondateur Ruben Verborgh compare les données à une vieille voiture. Quand vous cédez la voiture, ses défauts deviennent le problème de quelqu'un d'autre. Les données que vous confiez à une entreprise, elles, peuvent vous suivre toute votre vie.</p>
+<p>L'entreprise qui garde la copie paie aussi. Elle doit surveiller des données que les pirates convoitent et rendre des comptes quand quelque chose tourne mal. Pour une agence immobilière, c'est un travail coûteux qui a peu à voir avec son métier, trouver un logement aux gens.</p>
+<p>Le directeur général du Centre pour la Cybersécurité Belgique nous donne un conseil. Il faut partir du principe <a href="https://itdaily.fr/blogs/securite/phishing-fuites-donnees-mefiance-par-defaut/">que nos données privées se trouvent déjà sur le dark web</a>. C'est une partie cachée d'internet où l'on vend des données volées. Personne ne peut récupérer ces copies. Il est donc sage d'en créer beaucoup moins à l'avenir.</p>
+<h2>Une réponse précise à la place des données brutes</h2>
+<p>L'agence immobilière doit savoir une seule chose. Emma peut-elle payer le loyer&nbsp;? Le loueur a besoin de savoir si elle a le droit de conduire la camionnette.</p>
+<p>Dans le monde que nous construisons, l'agence et le loueur poseront leur question au Hub d'Emma. Un Hub est un petit ordinateur ou un programme qui travaille pour elle, à la maison ou sur son téléphone. Il vérifiera ses fiches de paie et renverra une seule réponse, comme <em>oui, elle peut payer ce loyer</em>. Les fiches de paie elles-mêmes restent chez elle.</p>
+<p>Chaque réponse portera un sceau qui montre d'où elle vient. Le loueur verra que la réponse repose sur un permis délivré par les autorités. Il n'aura jamais besoin du permis lui-même, et il pourra garder le sceau comme preuve qu'il a fait son travail. Chaque réponse sera valable pendant une durée limitée, parfois quelques secondes seulement. Ensuite, le Hub l'oubliera.</p>
+<p>L'agence immobilière recevra une réponse vérifiée et à jour, et elle pourra vider son tiroir de fiches de paie. Les voleurs qui pirateront l'agence n'y trouveront plus de fiches de paie.</p>
+<h2>Semek, la première boîte</h2>
+<p>Une première partie fonctionne déjà aujourd'hui. Semek est une petite boîte posée à côté du modem qui amène internet chez vous. C'est le prototype fonctionnel sur lequel tourne un Hub. Dans chaque navigateur de la maison, il repère les photos, les vidéos et les textes créés par l'IA. Vous décidez s'il leur met une étiquette, les floute ou les refuse, et tout le travail se fait dans la boîte.</p>
+<p>Nous continuons sur cette base. Semek répondra à des questions sur vous, et vos données les plus sensibles auront un compartiment avec sa propre serrure. Cette manière de fonctionner fait l'objet d'une demande de brevet européen.</p>
+<p>Les entreprises devront toujours protéger et surveiller leurs systèmes. Avec Semek, ces systèmes contiendront beaucoup moins de données sur leurs clients.</p>
+<h2>Blackboard juste avant les examens</h2>
+<p>Le 26 décembre, Blackboard <a href="https://status.blackboard.com/incidents/c35ypdd8l8zq">a mis hors ligne sa plateforme d'apprentissage</a> par précaution, le temps d'enquêter sur un incident de sécurité. Plusieurs universités belges l'utilisent, et des milliers d'étudiants <a href="https://www.vrt.be/vrtnws/nl/2026/12/26/het-toledo-platform-van-ku-leuven-ondervindt-een-technische-stor/">n'avaient plus accès à leurs cours</a> peu avant leurs examens. L'après-midi du 27 décembre, Blackboard cherchait encore à savoir quels clients étaient touchés. L'entreprise n'avait pas dit si des données avaient été volées. Comme solution partielle, l'Université d'Anvers propose maintenant la plupart de ses cours enregistrés sur sa propre plateforme.</p>
+<p>Imaginez que chaque université garde ses cours et les résultats de ses étudiants sur ses propres systèmes, avec Semek entre ces systèmes et Blackboard. Semek transmettrait à Blackboard ce qu'un étudiant demande, au moment où il le demande. Si Blackboard se retrouvait alors hors ligne, l'université aurait encore ses cours et les résultats. Elle pourrait passer plus vite à un autre fournisseur, ou proposer les cours à ses étudiants d'une autre manière.</p>
+<h2>Un premier pas pour les entreprises</h2>
+<p>Vous dirigez une entreprise ou un service public&nbsp;? Prenez un formulaire que vos clients remplissent. Pour chaque question, demandez-vous si vous avez besoin des données elles-mêmes ou seulement d'une réponse. Écrivez-nous ensuite à <a href="mailto:hello@freehold.works">hello@freehold.works</a> et parlez-nous d'une question où une réponse suffirait. Nous cherchons les premières organisations qui construiront cela avec nous.</p>
+<h2>Le lancement du livre à Gand</h2>
+<p>Le livre de Ruben sur cette idée s'intitule <a href="https://www.insighteconomy.org/"><em>The Insight Economy</em></a>. Le livre numérique est déjà disponible, et le livre imprimé suit en janvier 2027. Vous êtes cordialement invités au lancement, le mardi 26 janvier à 19&nbsp;h&nbsp;30 au Wintercircus à Gand. Vous pouvez <a href="https://portal.wintercircus.be/event/book-launch-the-insight-economy-by-ruben-verborgh-816/register">vous inscrire au lancement du livre</a> sur le site du Wintercircus.</p>
+</div></div></section>
+
+<section><div class="wrap">
+<h2 class="label">En savoir plus sur Freehold</h2>
+<div class="next">
+<a href="ce-que-fait-freehold.html">Ce que fait Freehold</a>
+<a href="freehold-videos.html#fr">Vidéos de Freehold</a>
+</div>
+</div></section>
+</main>
+<footer>
+<div class="wrap">
+<p class="big">Des enseignements,<br>jamais de données.</p>
+<div class="cols">
+  <div><span class="entity">Freehold Works BV</span><br>Constituée le 26 novembre 2026<br>Siège : Bergstraat 45, 9880 Aalter, Belgique<br>TVA BE 1045.909.527<br>Brevet européen en instance</div>
+  <div><a href="ce-que-fait-freehold.html">Ce que fait Freehold</a><br><a href="pour-la-presse.html">Informations pour la presse</a><br><a href="fr.html#blog">Blog</a></div>
+  <div><a href="index.html" lang="en">English</a><br><a href="nl.html" lang="nl">Nederlands</a><br><a href="es.html" lang="es">Español</a></div>
+  <div><a href="mailto:hello@freehold.works">hello@freehold.works</a></div>
+</div>
+</div>
+</footer>
+<nav class="pill" aria-label="Menu principal">
+<a href="fr.html" class="home" aria-label="Freehold, page d'accueil"><svg class="mark" viewBox="0 0 128 100" aria-hidden="true" focusable="false">
+  <path d="M75,13 C80,32 80,68 75,87" stroke="#2FA891" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <g stroke="#2FA891" stroke-linecap="round" stroke-width="10"><line x1="96" y1="36" x2="96" y2="64"/><line x1="114" y1="42" x2="114" y2="58"/></g>
+  <g stroke="#F5F3EE" stroke-linecap="round" stroke-width="5" opacity=".5"><line x1="30" y1="36" x2="30" y2="64"/><line x1="48" y1="26" x2="48" y2="74"/></g>
+</svg><span class="opt">Freehold</span></a>
+<a href="ce-que-fait-freehold.html" class="opt">Ce que nous faisons</a><a href="fr.html#blog" class="opt" aria-current="page">Blog</a><a href="pour-la-presse.html" class="opt">Presse</a>
+<a href="mailto:hello@freehold.works" class="cta">Parlons-en</a>
+</nav>
+<script>
+(function(){
+  /* The ember only moves while it is on screen, so it costs nothing elsewhere. */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle('paused', !e.isIntersecting); });
+    });
+    [].forEach.call(document.querySelectorAll('.ember'), function(el){ io.observe(el); });
+  }
+})();
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js');
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  els.forEach(function(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = words.map(function(w){return '<span class="w" aria-hidden="true">'+w+'</span>';}).join(' ');
+  });
+  function tick(){
+    var vh = window.innerHeight;
+    els.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var p = (vh * 0.92 - r.top) / (vh * 0.55 + r.height * 0.5);
+      p = Math.max(0, Math.min(1, p));
+      var ws = el.querySelectorAll('.w'), n = Math.round(p * ws.length);
+      for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i < n);
+    });
+  }
+  addEventListener('scroll', tick, {passive:true});
+  addEventListener('resize', tick);
+  tick();
+})();
+</script>
+</body>
+</html>

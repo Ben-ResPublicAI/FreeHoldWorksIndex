@@ -163,7 +163,29 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
 .pill a.cta{background:var(--chalk);color:var(--night)}
 .pill a.cta:hover{background:var(--verdigris);color:var(--night)}
 
+/* Announcement banner: one link over the full width, in the flow, so the
+   header that follows takes its place right below it. */
+.banner{display:block;background:var(--ember-deep);color:#FFF8F1;text-decoration:none}
+.banner:hover{background:#93301D;color:#FFF8F1}
+.banner .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-block:13px;font-size:15px;line-height:1.4}
+.banner b{font-weight:700}
+.banner .go{margin-left:auto;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.banner + .top{top:auto}
+
+/* Blog: the list on the front page and the article page */
+.post{display:block;text-decoration:none;background:var(--panel);border-radius:6px;padding:clamp(24px,3vw,38px);transition:background .2s}
+.post:hover{background:#232A31;color:var(--chalk)}
+.post .tag{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:500}
+.post h3{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.015em;line-height:1.15;margin:12px 0}
+.post p{font-family:var(--serif);font-size:18px;line-height:1.5;color:#CFCCC4;margin:0 0 16px;max-width:58ch}
+.post .go{font-weight:500;text-decoration:underline;text-decoration-color:var(--verdigris);text-underline-offset:3px}
+.article .hero{padding-block:clamp(140px,18vh,200px) clamp(48px,8vh,90px)}
+.article .statement{max-width:14ch}
+.article .body h2{font-size:clamp(23px,2vw,29px);font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:2em 0 .6em}
+.article .when{font-size:15px;color:var(--mute);margin:0}
+
 @media (max-width:760px){
+  .banner .go{margin-left:0}
   .split{grid-template-columns:1fr}
   .pill .opt{display:none}
   .facts th{width:42%}
@@ -182,6 +204,7 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
+<a class="banner" href="minder-data-om-te-stelen.html"><span class="wrap"><b>Minder data om te stelen</b><span>Ons standpunt over de cyberaanvallen van december</span><span class="go">Lees het artikel</span></span></a>
 <div class="wrap top"><a href="nl.html" aria-label="Freehold, voorpagina" style="text-decoration:none"><svg class="lockup" viewBox="0 0 280 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Freehold. Inzichten, nooit data.">
   <title>Freehold</title>
   <g stroke="#F5F3EE" stroke-linecap="round" stroke-width="2.0" fill="none">
@@ -239,6 +262,14 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
 <p class="sub">Een freehold is grond die u volledig bezit, zonder dat u iemand iets verschuldigd bent. U deelt wat hij opbrengt. De grond blijft van u.</p>
 </div></section>
 
+<section id="blog"><div class="wrap split">
+<h2 class="label">Blog</h2>
+<a class="post" href="minder-data-om-te-stelen.html"><span class="tag">December 2026</span>
+<h3>Minder data om te stelen</h3>
+<p>Een hacker breekt in bij een bedrijf en vindt niets dat het stelen waard is. Aan die wereld werkt Freehold. Uw gegevens blijven dan bij u thuis, en bedrijven krijgen de antwoorden die ze nodig hebben, zonder een kopie te bewaren.</p>
+<span class="go">Lees het artikel</span></a>
+</div></section>
+
 <section><div class="wrap">
 <p class="statement mid reveal">Zo is de wereld vandaag niet. Maar zo hoort de wereld te zijn, en als het van ons afhangt, zal ze zo zijn.</p>
 <div class="next">
@@ -254,7 +285,7 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
 <p class="big">Inzichten,<br>nooit data.</p>
 <div class="cols">
   <div><span class="entity">Freehold Works BV</span><br>Opgericht op 26 november 2026<br>Zetel: Bergstraat 45, 9880 Aalter, België<br>Btw BE 1045.909.527<br>European patent pending</div>
-  <div><a href="wat-freehold-doet.html">Wat Freehold doet</a><br><a href="voor-de-pers.html">Informatie voor de pers</a></div>
+  <div><a href="wat-freehold-doet.html">Wat Freehold doet</a><br><a href="voor-de-pers.html">Informatie voor de pers</a><br><a href="nl.html#blog">Blog</a></div>
   <div><a href="index.html" lang="en">English</a><br><a href="fr.html" lang="fr">Français</a><br><a href="es.html" lang="es">Español</a></div>
   <div><a href="mailto:hello@freehold.works">hello@freehold.works</a></div>
 </div>
@@ -266,7 +297,7 @@ footer .big{font-size:clamp(40px,8vw,120px);font-weight:500;letter-spacing:-.035
   <g stroke="#2FA891" stroke-linecap="round" stroke-width="10"><line x1="96" y1="36" x2="96" y2="64"/><line x1="114" y1="42" x2="114" y2="58"/></g>
   <g stroke="#F5F3EE" stroke-linecap="round" stroke-width="5" opacity=".5"><line x1="30" y1="36" x2="30" y2="64"/><line x1="48" y1="26" x2="48" y2="74"/></g>
 </svg><span class="opt">Freehold</span></a>
-<a href="wat-freehold-doet.html" class="opt">Wat we doen</a><a href="voor-de-pers.html" class="opt">Pers</a>
+<a href="wat-freehold-doet.html" class="opt">Wat we doen</a><a href="nl.html#blog" class="opt">Blog</a><a href="voor-de-pers.html" class="opt">Pers</a>
 <a href="mailto:hello@freehold.works" class="cta">Praat met ons</a>
 </nav>
 <script>
